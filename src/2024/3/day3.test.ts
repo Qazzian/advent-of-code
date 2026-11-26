@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'vitest';
 import {
-	first,
-	toMath,
-	findMathFunctions,
-	findDoParts,
-	second,
 	expectedSecondSolution,
+	findDoParts,
+	findMathFunctions,
+	first,
+	second,
+	toMath,
 } from './Puzzle.js';
-import path = require('node:path');
+import * as path from 'node:path';
 import { readFile } from 'node:fs/promises';
 
 describe('Day 3', () => {

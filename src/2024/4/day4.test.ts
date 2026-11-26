@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { expectedFirstSolution, expectedSecondSolution, findXmas, first, second, toGrid } from './Puzzle.js';
-import path = require('node:path');
+import {
+	expectedFirstSolution,
+	expectedSecondSolution,
+	findXmas,
+	first,
+	second,
+	toGrid,
+} from './Puzzle.js';
+import * as path from 'node:path';
 import readFile from '../../utils/readFile.js';
-
 
 describe('Day 4', () => {
 	describe('simple examples', () => {
