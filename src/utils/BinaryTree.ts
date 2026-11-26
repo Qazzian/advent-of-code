@@ -56,4 +56,24 @@ export class BinaryTree<T> {
 		}
 		return false;
 	}
+
+	depthFirst(callback: (value: T) => T) {
+		if (this.value === null) {
+			return;
+		}
+		if (this.left !== null) {
+			this.left.depthFirst(callback);
+		}
+		callback(this.value);
+		if (this.right !== null) {
+			this.right.depthFirst(callback);
+		}
+	}
+
+	rebalance() {
+		if (this.left && this.sort(this.left.value, this.value) === 0) {
+			this.merge(this.value, this.left.value);
+		}
+		if
+	}
 }

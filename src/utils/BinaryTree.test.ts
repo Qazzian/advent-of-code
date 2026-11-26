@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import { BinaryTree } from './BinaryTree.js';
 
 describe('BinaryTree', () => {
@@ -25,5 +25,17 @@ describe('BinaryTree', () => {
 		expect(tree.has(9)).toBe(true);
 		expect(tree.has(118)).toBe(true);
 		expect(tree.has(77)).toBe(false);
+	});
+
+	test('depth first ', () => {
+		const tree = new BinaryTree(9, numberSort);
+		tree.insert(8);
+		tree.insert(18);
+		tree.insert(118);
+		tree.insert(15);
+		const spy = vi.fn();
+		tree.depthFirst(spy);
+		expect(spy).toBeCalledTimes(5);
+		expect(spy.mock.calls.join()).toMatchObject([8, 9, 15, 18, 118].join());
 	});
 });

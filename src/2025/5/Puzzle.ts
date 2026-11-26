@@ -1,5 +1,4 @@
 import { BinaryTree } from '../../utils/BinaryTree.js';
-import { al } from 'vitest/dist/reporters-5f784f42.js';
 
 interface Range {
 	start: number;
@@ -32,10 +31,25 @@ const first = (input: string) => {
 const expectedFirstSolution = 3;
 
 const second = (input: string) => {
-	return 'solution 2';
+	const [allRanges] = input.split('\n\n');
+	const rangeList = allRanges.split('\n');
+	const rangeTree = new BinaryTree<Range>(
+		parseRange(rangeList[0]),
+		sortRange,
+		mergeRange
+	);
+	rangeList.forEach((r) => {
+		rangeTree.insert(parseRange(r));
+	});
+
+	let idCount = 0;
+	rangeTree.depthFirst((range) => {
+		idCount += rangeSize(range);
+	});
+	return idCount;
 };
 
-const expectedSecondSolution = 'solution 2';
+const expectedSecondSolution = 14;
 
 export { first, expectedFirstSolution, second, expectedSecondSolution };
 
@@ -62,4 +76,12 @@ export function mergeRange(rangeA: Range, rangeB: Range) {
 		start: Math.min(rangeA.start, rangeB.start),
 		end: Math.max(rangeA.end, rangeB.end),
 	};
+}
+
+export function rangeSize(range: Range) {
+	let count = 0;
+	for (let i = range.start; i <= range.end; i++) {
+		count += 1;
+	}
+	return count;
 }

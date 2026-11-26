@@ -7,6 +7,7 @@ import {
 	parseRange,
 	sortRange,
 	mergeRange,
+	rangeSize,
 } from './Puzzle.js';
 import readFile from '../../utils/readFile.js';
 import { describe, expect, test } from 'vitest';
@@ -42,6 +43,11 @@ describe('Day #', async () => {
 		const r1 = { start: 1, end: 3 };
 		const r2 = { start: 5, end: 9 };
 		expect(mergeRange(r1, r2)).toMatchObject({ start: 1, end: 9 });
+	});
+
+	test('calc rangeSize', () => {
+		expect(rangeSize(parseRange('1-2'))).toBe(2);
+		expect(rangeSize(parseRange('30-40'))).toBe(11);
 	});
 
 	async function readTestFile(num: number = 1) {
