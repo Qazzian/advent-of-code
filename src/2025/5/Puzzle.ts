@@ -45,6 +45,8 @@ const second = (input: string) => {
 	let idCount = 0;
 	rangeTree.depthFirst((range) => {
 		idCount += rangeSize(range);
+		// TODO
+		return range;
 	});
 	return idCount;
 };
