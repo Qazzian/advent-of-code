@@ -61,8 +61,14 @@ export function parseRange(str: string): Range {
 	};
 }
 
-export function sortRange(rangeA: Range, rangeB: Range): number {
-	if (rangeB.end < rangeA.start) {
+export function sortRange(rangeA: Range | null, rangeB: Range | null): number {
+	if (!rangeA && !rangeB) {
+		return 0;
+	}
+	if (!rangeA) {
+		return 1;
+	}
+	if (!rangeB || rangeB.end < rangeA.start) {
 		return -1;
 	}
 	if (rangeB.start > rangeA.end) {

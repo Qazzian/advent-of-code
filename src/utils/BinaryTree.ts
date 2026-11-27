@@ -1,19 +1,25 @@
-export class BinaryTree<T> {
-	public value: T;
-	public left: BinaryTree<T>;
-	public right: BinaryTree<T>;
+// compareFunction to use in sorting etc
+// See https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort#comparefn
+export interface compareFunction<T> {
+	(a: T | null, b: T | null): number;
+}
 
-	public sort: (a: T, b: T) => number;
-	public merge: (a: T, b: T) => T;
+export class BinaryTree<T> {
+	public value: T | null;
+	public left: BinaryTree<T> | null;
+	public right: BinaryTree<T> | null;
+
+	public compare: compareFunction<T>;
+	public merge: (existingValue: T, newValue: T) => T;
 
 	constructor(
 		value: T,
-		sortFunction: (a: T, b: T) => number,
+		sortFunction: compareFunction<T>,
 		mergeFunction?: (existingValue: T, newValue: T) => T
 	) {
 		this.value = value ?? null;
-		this.sort = sortFunction;
-		this.merge = mergeFunction;
+		this.compare = sortFunction;
+		this.merge = mergeFunction ?? ((a, b) => a);
 		this.left = null;
 		this.right = null;
 	}
@@ -22,18 +28,18 @@ export class BinaryTree<T> {
 		if (this.value == null) {
 			return (this.value = value);
 		}
-		const diff = this.sort(this.value, value);
+		const diff = this.compare(this.value, value);
 		if (diff === 0 && this.merge) {
 			this.value = this.merge(this.value, value);
 		} else if (diff <= 0) {
 			if (this.left == null) {
-				this.left = new BinaryTree<T>(value, this.sort, this.merge);
+				this.left = new BinaryTree<T>(value, this.compare, this.merge);
 			} else {
 				this.left.insert(value);
 			}
 		} else if (diff > 0) {
 			if (this.right == null) {
-				this.right = new BinaryTree<T>(value, this.sort, this.merge);
+				this.right = new BinaryTree<T>(value, this.compare, this.merge);
 			} else {
 				this.right.insert(value);
 			}
@@ -44,7 +50,7 @@ export class BinaryTree<T> {
 		if (this.value == null) {
 			return false;
 		}
-		const diff = this.sort(this.value, value);
+		const diff = this.compare(this.value, value);
 		if (diff === 0) {
 			return true;
 		}
@@ -71,9 +77,15 @@ export class BinaryTree<T> {
 	}
 
 	rebalance() {
-		if (this.left && this.sort(this.left.value, this.value) === 0) {
+		if (this.value == null) {
+			return;
+		}
+		if (
+			this.left instanceof BinaryTree &&
+			this.left.value &&
+			this.compare(this.left.value, this.value) === 0
+		) {
 			this.merge(this.value, this.left.value);
 		}
-		if
 	}
 }

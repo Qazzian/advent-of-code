@@ -30,7 +30,6 @@ describe('Day 4', () => {
 
 		it('should find XMAS top to bottom', () => {
 			expect(findXmas('X\nM\nA\nS')).toBe(1);
-			
 		});
 
 		it('should find XMAS bottom to top', () => {
@@ -70,10 +69,8 @@ describe('Day 4', () => {
 			expect(grid.height).toBe(4);
 			expect(grid.width).toBe(4);
 		});
-	})
+	});
 });
-
-
 
 async function readTestFile(num: number = 1) {
 	const inputFile = path.join(__dirname, `example-test-${num}.txt`);
