@@ -1,7 +1,7 @@
 {
 	"name": "advent-of-code-boilerplate",
 	"version": "1.0.0",
-	"description": "Boilerplate workspace for advent of code puzzle",
+	"description": "Boilerplate workspace for advent of code puzzles",
 	"main": "index.ts",
 	"scripts": {
 		"dev": "tsx src/index.ts",
@@ -14,7 +14,7 @@
 		"lint:fix": "eslint --fix src",
 		"format": "prettier --write src"
 	},
-	"author": "Francesco Maida",
+	"author": "Qazzian",
 	"license": "MIT",
 	"devDependencies": {
 		"@types/node": "^24.19.4",
