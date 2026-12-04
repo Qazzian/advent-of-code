@@ -14,8 +14,8 @@ describe('Puzzle 2026 01', async () => {
 		expect(first(input)).toBe(expectedFirstSolution);
 	});
 
-	test.skip('second solution test', async () => {
-		const input = await readTestFile(2);
+	test('second solution test', async () => {
+		const input = await readTestFile();
 		expect(second(input)).toBe(expectedSecondSolution);
 	});
 
